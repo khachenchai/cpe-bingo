@@ -3,9 +3,11 @@ import Image from "next/image";
 import BingoBtn from "./components/BingoBtn";
 import { useEffect, useState } from "react";
 import NameForm from "./components/NameForm";
-import { generatePeople, getLineStyle, propsPool, wait } from "./utils/helper";
+import { generatePeople, getLineStyle, propsPool, translateDic, wait } from "./utils/helper";
 import Swal from "sweetalert2";
 import StartPage from "./components/StartPage";
+import axios from "axios";
+import { loadingAlert } from "@/app/utils/loadingAlert";
 
 type BingoBtnType = {
   id: number,
@@ -15,12 +17,13 @@ type BingoBtnType = {
 }
 
 export default function Home() {
-  const [stds, setStds] = useState<{ name: string; props: string[] }[]>([]);
-  const [myName, setMyname] = useState<string>('');
-  const [alreadyName, setAlreadyName] = useState<string[]>([]);
+  const [stds, setStds] = useState<GameUser[]>([]);
+  const [myName, setMyname] = useState<GameUser | null>(null);
+  const [alreadyName, setAlreadyName] = useState<GameUser[]>([]);
   const [winLine, setWinLine] = useState<WinType>(null);
   const [isEnd, setIsEnd] = useState<boolean>(false);
   const [isStart, setIsStart] = useState<boolean>(false);
+  const [isDataLoading, setIsDataLoading] = useState<boolean>(false);
   const [toggleNameForm, setToggleNameForm] = useState({
     show: false,
     btnId: 0,
@@ -68,17 +71,17 @@ export default function Home() {
     { id: 23, title: "", nameInput: "", isCorrect: false },
     { id: 24, title: "", nameInput: "", isCorrect: false },
   ]);
+  const [lang, setLang] = useState<'th' | 'en'>('th');
+
+  const translateFunc = (text: string) => {
+    return lang === 'en' && translateDic[text] ? translateDic[text] : text;
+  }
 
   const updateField = (id: number, nameInput: string) => {
     setData(prev => (prev.map(item => item.id === id ? { ...item, isCorrect: true, nameInput: nameInput } : item)))
   }
 
-  type WinType =
-    | { type: "row"; index: number }
-    | { type: "col"; index: number }
-    | { type: "diag1" }
-    | { type: "diag2" }
-    | null;
+  loadingAlert(isDataLoading);
 
   const checkBingo = (data: { isCorrect: boolean }[]): WinType => {
     const grid = data.map(d => d.isCorrect);
@@ -113,22 +116,29 @@ export default function Home() {
 
   useEffect(() => {
     const run = async () => {
-      const result = checkBingo(data);
+      try {
+        const result = checkBingo(data);
 
-      if (result) {
-        setWinLine(result);
+        if (result) {
+          setWinLine(result);
 
-        // await wait(1.5);
+          // await wait(1.5);
 
-        const res = await Swal.fire({
-          title: "BINGO!",
-          text: "คุณชนะแล้ว 🎉",
-          icon: "success",
-        });
+          const endPopup = await Swal.fire({
+            title: "BINGO!",
+            text: translateFunc("คุณชนะแล้ว 🎉"),
+            icon: "success",
+          });
 
-        if (res.isConfirmed) {
-          setIsEnd(true);
+          if (endPopup.isConfirmed) {
+            setIsDataLoading(true);
+            await axios.put(`/api/user/setFinish/${myName?.id}`);
+            setIsDataLoading(false);
+            setIsEnd(true);
+          }
         }
+      } catch (error: any) {
+        console.error(error.message);
       }
     };
 
@@ -159,47 +169,81 @@ export default function Home() {
       )
     ];
 
-    const stdsFetch = generatePeople(20, allowedProps);
-    console.log("stdsFetch: ", stdsFetch);
-    
-    setStds(stdsFetch);
+    // const stdsFetch = generatePeople(20, allowedProps);
+    // console.log("stdsFetch: ", stdsFetch);
+
+    // setStds(stdsFetch);
 
   }, []);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await axios.get('/api/user');
+
+        if (res.data) {
+
+          const allStds: User[] = res.data.data;
+
+          const allStdsMapped = allStds.map(u => ({ ...u, properties: u.properties.split(',') }));
+
+          setStds(allStdsMapped);
+
+          console.log('All Students: ', allStdsMapped);
+        } else {
+          Swal.fire({
+            title: translateFunc('เกิดข้อผิดพลาดในการโหลดข้อมูล'),
+            icon: 'error'
+          })
+        }
+      } catch (error: any) {
+        if (!axios.isCancel(error)) {
+          console.warn('Handled fetch error:', error.message);
+          await Swal.fire({
+            title: translateFunc('เกิดข้อผิดพลาดในการโหลดข้อมูล'),
+            icon: 'error'
+          });
+        }
+      }
+    }
+
+    fetchUser();
+  }, [])
 
   const checkStd = (name: string) => {
     console.log('checkStd: ', stds);
 
-    if (name === myName) return Swal.fire({
-      title: 'ไม่ให้กรอกชื่อตัวเองนะครับ',
-      text: 'หาเพื่อนแล้วลองกรอกใหม่ดูนะ',
+    if (name === myName?.username) return Swal.fire({
+      title: translateFunc('ไม่ให้กรอกชื่อตัวเองนะครับ'),
+      text: translateFunc('หาเพื่อนแล้วลองกรอกใหม่ดูนะ'),
       icon: "warning"
     });
 
-    const person = stds.find(std => std.name === name);
+    const person = stds.find(std => std.username === name);
     if (!person) return Swal.fire({
-      title: 'ไม่พบชื่อนี้ในระบบ',
-      text: 'ลองกรอกใหม่ดูนะ',
+      title: translateFunc('ไม่พบชื่อนี้ในระบบ'),
+      text: translateFunc('ลองกรอกใหม่ดูนะ'),
       icon: "warning"
     });
 
-    if (alreadyName.includes(person.name)) {
+    if (alreadyName.includes(person)) {
       return Swal.fire({
-        title: 'ชื่อนี้ถูกกรอกไปแล้ว',
-        text: 'ลองหาเพื่อนใหม่อีกคนดูนะ',
+        title: translateFunc('ชื่อนี้ถูกกรอกไปแล้ว'),
+        text: translateFunc('ลองหาเพื่อนใหม่อีกคนดูนะ'),
         icon: "warning"
       });
     }
 
-    const isMatch = person.props.includes(toggleNameForm.property);
+    const isMatch = person.properties.includes(toggleNameForm.property);
 
     if (!isMatch) return Swal.fire({
-      title: 'ยังไม่ตรง',
-      text: `${name} ไม่มี "${toggleNameForm.property}"`,
+      title: translateFunc('ยังไม่ตรง'),
+      text: `${name} ${lang === 'en' ? 'There\'s no' : 'ไม่มี'} "${toggleNameForm.property}"`,
       icon: "error"
     });
 
     updateField(toggleNameForm.btnId, name);
-    setAlreadyName(prev => [...prev, person.name]);
+    setAlreadyName(prev => [...prev, person]);
     setToggleNameForm(prev => ({ ...prev, show: false }))
 
     return;
@@ -215,16 +259,25 @@ export default function Home() {
     );
   };
 
+  const chosenStyle = 'w-1/2 py-2 text-base font-black tracking-wide bg-[#DC143C] text-white hover:bg-[#9B0F2B] transition-colors';
+  const unchosenStyle = 'w-1/2 py-2 text-base font-black tracking-wide bg-[#F3E8FF] text-[#7B2D8B] hover:bg-[#E8D5F5] transition-colors';
+
   const checkStdName = (name: string) => {
-    const person = stds.find(std => std.name === name);
+    const person = stds.find(std => std.username === name);
 
     if (!person) return Swal.fire({
-      title: 'ไม่พบชื่อนี้ในระบบ',
-      text: 'ลองกรอกดูใหม่นะ',
+      title: translateFunc('ไม่พบชื่อนี้ในระบบ'),
+      text: translateFunc('ลองกรอกดูใหม่นะ'),
       icon: "warning"
     });
 
-    setMyname(person.name);
+    if (person.isFinished) return Swal.fire({
+      title: translateFunc('ผู้เล่นนี้ชนะเกมไปแล้ว'),
+      text: translateFunc('เก่งมากครับน้อง 👍🎉'),
+      icon: "warning"
+    });
+
+    setMyname(person);
     setIsStart(true);
     return;
   }
@@ -232,61 +285,83 @@ export default function Home() {
   return (
     <main className="">
       {isEnd && <div className="min-w-screen min-h-screen z-20 bg-fuchsia-900/80 fixed text-center flex flex-col justify-center items-center">
-        <h1 className="font-bold text-4xl text-white">คุณชนะแล้ว ยินดีด้วยย</h1>
-        <p className="mt-4 font-medium text-lg text-white">เอามือถือหน้านี้ไปหาพี่ ๆ สตาฟเลยค้าบบ🎉🎉</p>
-        <div className="mt-4 text-white bg-purple-950/60 p-4 rounded-lg">
-          <h1 className="text-2xl font-bold mb-2">รายชื่อเพื่อนที่คุณรู้จักแล้ว</h1>
-          <p>{alreadyName.join(', ')}</p>
+        <h1 className="font-bold text-4xl text-white">{translateFunc('คุณชนะแล้ว ยินดีด้วยย')}</h1>
+        <p className="mt-4 font-medium text-lg text-white">{translateFunc('เอามือถือหน้านี้ไปหาพี่ ๆ สตาฟเลยค้าบบ🎉🎉')}</p>
+        <div className="mt-4 text-white bg-purple-950/60 p-4 rounded-lg overflow-y-auto max-h-[60vh]">
+          <h1 className="text-2xl font-bold mb-2">{translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}</h1>
+          {alreadyName.map((n, idx) => (
+            <p key={idx}>{n.username} (ig : {n.ig})</p>
+          ))}
         </div>
       </div>}
-      {!isStart && <StartPage onSubmit={checkStdName} />}
+      {!isStart && <StartPage lang={lang} setLang={setLang} onSubmit={checkStdName} translateFunc={translateFunc} />}
       {toggleNameForm.show && <NameForm onCloseBtnCLicked={() => setToggleNameForm(prev => ({ ...prev, show: false }))} onSubmitBtnClicked={checkStd} property={toggleNameForm.property} />}
-      <div className="flex flex-col justify-center items-center">
-        <h1 className="mt-4">CPE</h1>
-        <div className=" flex items-center justify-center px-4 pt-2 pb-8">
+      <div className="min-h-screen bg-linear-to-br p-2 from-[#FDF4FF] via-[#F3E8FF] to-[#FDE8EF] flex flex-col justify-center items-center">
 
-          <div className="w-full max-w-[18rem] sm:max-w-88 md:max-w-104 select-none font-sans">
+        {/* Decorative blobs */}
+        <div className="fixed -top-20 -left-20 w-64 h-64 bg-[#C9A8E0]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="fixed -bottom-15 -right-15 w-72 h-72 bg-[#DC143C]/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid grid-cols-5 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-              <div
-                className="p-1 sm:p-1.5 flex items-center justify-center h-10 sm:h-12 md:h-14 rounded-lg bg-[#DC143C] text-white font-black text-xl sm:text-2xl md:text-3xl tracking-wider">
-                B</div>
-              <div
-                className="p-1 sm:p-1.5 flex items-center justify-center h-10 sm:h-12 md:h-14 rounded-lg bg-[#C9A8E0] text-white font-black text-xl sm:text-2xl md:text-3xl tracking-wider">
-                I</div>
-              <div
-                className="p-1 sm:p-1.5 flex items-center justify-center h-10 sm:h-12 md:h-14 rounded-lg bg-[#DC143C] text-white font-black text-xl sm:text-2xl md:text-3xl tracking-wider">
-                N</div>
-              <div
-                className="p-1 sm:p-1.5 flex items-center justify-center h-10 sm:h-12 md:h-14 rounded-lg bg-[#C9A8E0] text-white font-black text-xl sm:text-2xl md:text-3xl tracking-wider">
-                G</div>
-              <div
-                className="p-1 sm:p-1.5 flex items-center justify-center h-10 sm:h-12 md:h-14 rounded-lg bg-[#DC143C] text-white font-black text-xl sm:text-2xl md:text-3xl tracking-wider">
-                O</div>
+        <div className='flex w-full max-w-xs border-2 border-[#E8D5F5] rounded-2xl overflow-hidden shadow-md shadow-[#C9A8E0]/20'>
+                <button onClick={() => setLang('th')} className={lang === 'th' ? chosenStyle : unchosenStyle}>
+                    ไทย
+                </button>
+                <button onClick={() => setLang('en')} className={lang === 'en' ? chosenStyle : unchosenStyle}>
+                    English
+                </button>
             </div>
 
-            <hr className="my-3" />
+        {/* Card wrapper */}
+        <div className="relative z-10 w-full max-w-sm sm:max-w-md bg-white/70 backdrop-blur-md border border-[#E8D5F5] rounded-b-3xl rounded-t-xl shadow-xl shadow-[#C9A8E0]/20 mx-4 my-8">
 
-            <div className="relative grid grid-cols-5 gap-1.5 sm:gap-2">
-              {data.map((d, idx) => (
-                <BingoBtn onFreeBtnClicked={() => updateTheMiddleBtn()} title={d.title} isCorrect={d.isCorrect} idx={idx} key={idx} onClick={d.id != 12 ? () => setToggleNameForm(prev => ({ ...prev, show: true, property: d.title, btnId: d.id })) : () => { }} />
-              ))}
-              {/* เส้น */}
-              {winLine && (
-                <div
-                  className={`absolute bg-red-500/80 rounded-full transition-all duration-500`}
-                  style={getLineStyle(winLine)}
-                />
-              )}
+          {/* Top accent bar */}
+          <div className="h-2 w-full bg-linear-to-r from-[#DC143C] via-[#C9A8E0] to-[#DC143C] rounded-t-3xl" />
+
+          <div className="flex flex-col items-center px-4 pt-4 pb-8">
+
+            {/* Title */}
+            <div className="flex items-center gap-2 mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#DC143C]" />
+              <h1 className="text-lg font-black text-[#3B0764] tracking-widest uppercase">CPE</h1>
+              <span className="w-2 h-2 rounded-full bg-[#C9A8E0]" />
             </div>
 
-            <hr className="my-3" />
+            {/* ─── Bingo Game Part — untouched ─── */}
+            <div className="w-full max-w-[18rem] sm:max-w-88 md:max-w-104 select-none font-sans">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                {['B', 'I', 'N', 'G', 'O'].map((l, idx) => (
+                  <div key={idx}
+                    className={`p-1 sm:p-1.5 flex items-center justify-center h-10 sm:h-12 md:h-14 rounded-lg ${idx % 2 === 0 ? 'bg-[#DC143C]' : 'bg-[#C9A8E0]'} text-white font-black text-xl sm:text-2xl md:text-3xl tracking-wider`}>
+                    {l}</div>
+                ))}
+              </div>
 
-            <div className="mt-2">
-              <div className="px-2 py-2 bg-yellow-200 rounded-lg border-2 border-dashed my-2">สวัสดีคุณ {myName}</div>
-              <h1 className="text-xl font-bold mt-3">รายชื่อเพื่อนที่คุณรู้จักแล้ว</h1>
-              <p>{alreadyName.join(', ')}</p>
+              <hr className="my-3" />
+
+              <div className="relative grid grid-cols-5 gap-1.5 sm:gap-2">
+                {data.map((d, idx) => (
+                  <BingoBtn onFreeBtnClicked={() => updateTheMiddleBtn()} title={translateFunc(d.title)} isCorrect={d.isCorrect} idx={idx} key={idx} onClick={d.id != 12 ? () => setToggleNameForm(prev => ({ ...prev, show: true, property: d.title, btnId: d.id })) : () => { }} />
+                ))}
+                {winLine && (
+                  <div
+                    className={`absolute bg-red-500/80 rounded-full transition-all duration-500`}
+                    style={getLineStyle(winLine)}
+                  />
+                )}
+              </div>
+
+              <hr className="my-3" />
+
+              <div className="mt-2">
+                <div className="px-2 py-2 bg-yellow-200 rounded-lg border-2 border-dashed my-2">{lang === 'en' ? 'Hello,' : 'สวัสดีคุณ'} {myName?.username}</div>
+                <h1 className="text-xl font-bold mt-3">{translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}</h1>
+                {alreadyName.map((n, idx) => (
+                  <p key={idx}>{n.username} (ig : {n.ig})</p>
+                ))}
+              </div>
             </div>
+            {/* ─── End Bingo Game Part ─── */}
+
           </div>
         </div>
       </div>

@@ -24,6 +24,8 @@ function isUserPayloadArray(data: unknown): data is UserPayload[] {
         typeof item === "object" &&
         item !== null &&
         typeof item.username === "string" &&
+        typeof item.ig === "string" &&
+        typeof item.isFinished === "boolean" &&
         typeof item.properties === "string"
     )
   );
@@ -34,8 +36,21 @@ export async function POST(req: Request) {
     const { data } = await req.json();
 
     if (!isUserPayloadArray(data)) {
-      return myRes(400, false, 'Invalid payload', null);
+      return myRes(400, false, 'Invalid payload', data);
     }
+
+    // create logic
+    console.log(data);
+
+    const result = await prisma.user.createMany({
+      data
+    })
+
+    if (!result) {
+      return myRes(400, false, 'Upload Unsuccessfull');
+    }
+    
+    return myRes(200, true, "All Users To Post", result);
   } catch (error: any) {
     console.log('Cannot Get Users with this error:', error);
 

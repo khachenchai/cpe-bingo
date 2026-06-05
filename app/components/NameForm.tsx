@@ -4,7 +4,7 @@ function NameForm({ property, onCloseBtnCLicked, onSubmitBtnClicked }: { propert
     const [name, setName] = useState<string>('');
 
     return (
-        <div className="z-10 fixed inset-0 bg-fuchsia-300/30 flex items-center justify-center px-4">
+        <div className="z-20 fixed inset-0 bg-fuchsia-300/30 flex items-center justify-center px-4">
             <div className="bg-white w-full max-w-md sm:max-w-lg md:max-w-xl p-4 sm:p-6 rounded-xl shadow-lg flex flex-col relative">
                 <button onClick={() => onCloseBtnCLicked()} className='absolute -right-3 -top-3 bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full font-bold'>X</button>
                 <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-center">
