@@ -27,8 +27,8 @@ const parseCSVLine = (line: string): string[] => {
 };
 
 const normalizeValue = (value: string) => {
-    if (value === "ใช่") return true;
-    if (value === "ไม่") return false;
+    if (value === "yes" || value === "ใช่") return true;
+    if (value === "no" || value === "ไม่") return false;
 
     return value;
 };

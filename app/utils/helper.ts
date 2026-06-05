@@ -29,10 +29,12 @@ export const propsPool = [
   "ใส่นาฬิกา",
   "ใส่สร้อย",
   "ลูบเกียร์แล้ว",
-  "ง่วง"
+  "ง่วง",
+  "ใส่แว่น"
 ];
 
 const fieldMap: Record<string, string> = {
+  "ท่านใส่เเว่นหรือไม่": "ใส่แว่น",
   "ท่านกินข้าวเช้าหรือยัง": "กินข้าวเช้า",
   "ท่านชอบกินเผ็ดหรือไม่": "กินเผ็ด",
   "ท่านชอบสีเเดงหรือไม่": "ชอบสีแดง",
@@ -57,7 +59,9 @@ const fieldMap: Record<string, string> = {
   "ท่านใส่นาฬิกาหรือไม่": "ใส่นาฬิกา",
   "ท่านใส่สร้อยคอหรือไม่": "ใส่สร้อย",
   "ท่านไปลูบเกียร์มาเเล้วหรือยัง": "ลูบเกียร์แล้ว",
-  "ท่านง่วงมั้ย": "ง่วง"
+  "ท่านง่วงมั้ย": "ง่วง",
+  "ท่านเชือกรองเท้าสีขาวหรือไม่": "เชือกรองเท้าสีขาว",
+  "ท่านชอบกินผักหรือไม่": "ชอบกินผัก"
 };
 
 type WinType =
@@ -188,12 +192,15 @@ export const translateDic: Record<string, string> = {
   "ท่านเรียน CPE/ISNE หรือไม่": "Are you studying CPE/ISNE?",
   "ท่านเล่นดนตรีหรือไม่": "Do you play a musical instrument?",
   "ท่านใช้ Dark Mode ในแอปต่าง ๆ ใช่หรือไม่": "Do you use Dark Mode in your apps?",
-  "ท่านใช้ระบบปฏิบัติการ Linux เป็นหลักหรือไม่": "Do you primarily use Linux?",
+  "ท่านใช้ระบบปฏิบัติการ Linux เป็นหลักหรือไม่": "Do you primarily use Linux OS?",
   "ท่านใส่ต่างหูหรือไม่": "Do you wear earrings?",
   "ท่านใส่นาฬิกาหรือไม่": "Do you wear a watch?",
   "ท่านใส่สร้อยคอหรือไม่": "Do you wear a necklace?",
-  "ท่านไปลูบเกียร์มาเเล้วหรือยัง": "Have you touched the gear shift yet?",
+  "ท่านไปลูบเกียร์มาเเล้วหรือยัง": "Have you touched the Entaneer gear yet?",
   "ท่านง่วงมั้ย": "Are you sleepy?",
+  "ท่านใส่เเว่นหรือไม่": "Do you wear glasses?",
+  "ท่านเชือกรองเท้าสีขาวหรือไม่": "Do you have white shoelaces?",
+  "ท่านชอบกินผักหรือไม่": "Do you like to eat vegetables?",
 
   "กินข้าวเช้า": "Had breakfast",
   "กินเผ็ด": "Likes spicy",
@@ -218,8 +225,10 @@ export const translateDic: Record<string, string> = {
   "ใส่ต่างหู": "Earrings",
   "ใส่นาฬิกา": "Wears watch",
   "ใส่สร้อย": "Necklace",
-  "ลูบเกียร์แล้ว": "Gear shift",
+  "ลูบเกียร์แล้ว": "Touch Gear",
   "ง่วง": "Sleepy",
+  "ใส่เเว่น": "Wears glasses",
+  "เชือกรองเท้าสีขาว": "White shoelaces",
 
   "คุณชนะแล้ว 🎉": "You won! 🎉",
   'เกิดข้อผิดพลาดในการโหลดข้อมูล': 'An error occurred while loading data',
