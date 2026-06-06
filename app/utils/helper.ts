@@ -163,8 +163,8 @@ export const transformData = (data: any[]) => {
       .filter(([key]) => row[key])
       .map(([, value]) => value) || [];
     return {
-      username: row["จงกรอกชื่อเล่นของท่านตามด้วยรหัสนศ. 3 ตัวท้าย"],
-      ig: row["กรอก ig หน่อยยย (ไม่เล่น ig ให้ใส่ - นะ)"] || '-',
+      username: row["จงกรอก ชื่อเล่นของท่าน ตามด้วย รหัสนศ. 3 ตัวท้าย / Please enter your nickname followed by the last 3 digits of your student ID"],
+      ig: row["กรอก ig หน่อยยย (ไม่เล่น ig ให้ใส่ - นะ) / Please fill in your Instagram account. (If you don't use Instagram, please put a hyphen \"-\")"] || '-',
       properties: props.join(",").trim(),
       isFinished: false
     }
