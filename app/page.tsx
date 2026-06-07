@@ -301,15 +301,15 @@ export default function Home() {
         {/* Decorative blobs */}
         <div className="fixed -top-20 -left-20 w-64 h-64 bg-[#C9A8E0]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="fixed -bottom-15 -right-15 w-72 h-72 bg-[#DC143C]/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className='flex w-full max-w-xs border-2 border-[#E8D5F5] rounded-2xl overflow-hidden shadow-md shadow-[#C9A8E0]/20'>
-                <button onClick={() => setLang('th')} className={lang === 'th' ? chosenStyle : unchosenStyle}>
-                    ไทย
-                </button>
-                <button onClick={() => setLang('en')} className={lang === 'en' ? chosenStyle : unchosenStyle}>
-                    English
-                </button>
-            </div>
+        <h1 className='text-black text-3xl font-bold'>{translateFunc('โปรดเลือกภาษา')}</h1>
+        <div className='mt-4 flex w-full max-w-xs border-2 border-[#E8D5F5] rounded-2xl overflow-hidden shadow-md shadow-[#C9A8E0]/20'>
+          <button onClick={() => setLang('th')} className={lang === 'th' ? chosenStyle : unchosenStyle}>
+            ไทย
+          </button>
+          <button onClick={() => setLang('en')} className={lang === 'en' ? chosenStyle : unchosenStyle}>
+            English
+          </button>
+        </div>
 
         {/* Card wrapper */}
         <div className="relative z-10 w-full max-w-sm sm:max-w-md bg-white/70 backdrop-blur-md border border-[#E8D5F5] rounded-b-3xl rounded-t-xl shadow-xl shadow-[#C9A8E0]/20 mx-4 my-8">
@@ -354,7 +354,7 @@ export default function Home() {
 
               <div className="mt-2">
                 <div className="px-2 py-2 bg-yellow-200 rounded-lg border-2 border-dashed my-2">{lang === 'en' ? 'Hello,' : 'สวัสดีคุณ'} {myName?.username}</div>
-                <h1 className="text-xl font-bold mt-3">{translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}</h1>
+                <h1 className={`font-bold mt-3 ${lang === "en" ? 'text-lg' : 'text-xl'}`}>{translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}</h1>
                 {alreadyName.map((n, idx) => (
                   <p key={idx}>{n.username} (ig : {n.ig})</p>
                 ))}

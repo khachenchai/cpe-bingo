@@ -10,6 +10,7 @@ function StartPage({ onSubmit, translateFunc, lang, setLang }: { onSubmit: Funct
     
     return (
         <div className="min-w-screen min-h-screen z-20 bg-pink-900/80 fixed text-center flex flex-col justify-center items-center p-4">
+            <h1 className='text-white text-3xl font-bold'>{translateFunc('โปรดเลือกภาษา')}</h1>
             <div className='flex w-full max-w-xs border-2 border-[#E8D5F5] my-4 rounded-2xl overflow-hidden shadow-md shadow-[#C9A8E0]/20'>
                 <button onClick={() => setLang('th')} className={lang === 'th' ? chosenStyle : unchosenStyle}>
                     ไทย

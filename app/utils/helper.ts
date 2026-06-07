@@ -30,38 +30,40 @@ export const propsPool = [
   "ใส่สร้อย",
   "ลูบเกียร์แล้ว",
   "ง่วง",
-  "ใส่แว่น"
+  "ใส่แว่น",
+  "เชือกรองเท้าสีขาว",
+  "ชอบกินผัก"
 ];
 
 const fieldMap: Record<string, string> = {
-  "ท่านใส่เเว่นหรือไม่": "ใส่แว่น",
-  "ท่านกินข้าวเช้าหรือยัง": "กินข้าวเช้า",
-  "ท่านชอบกินเผ็ดหรือไม่": "กินเผ็ด",
-  "ท่านชอบสีเเดงหรือไม่": "ชอบสีแดง",
-  "ท่านชอบเล่นกีฬาหรือไม่": "เล่นกีฬา",
-  "ท่านดัดฟันหรือไม่": "ดัดฟัน",
-  "ท่านตาโตหรือไม่": "ตาโต",
-  "ท่านถนัดซ้ายหรือไม่": "ถนัดซ้าย",
-  "ท่านถักเปียหรือไม่": "ถักเปีย",
-  "ท่านทำเล็บมั้ย": "ทำเล็บ",
-  "ท่านชอบฟังเพลงสากลหรือไม่": "ฟังเพลงสากล",
-  "ท่านมีความสูงมากกว่า 160 เซนติเมตรขึ้นไปหรือไม่": "สูงเกิน 160",
-  "ท่านสามารถห่อลิ้นได้หรือไม่": "ห่อลิ้นได้",
-  "ท่านเจาะหูข้างเดียวป่าว": "เจาะหูข้างเดียว",
-  "ท่านเกิดวันอังคารหรือไม่": "เกิดวันอังคาร",
-  "ท่านเกิดเดือนมิถุนายนหรือไม่ (ถ้าใช่ สุขสันต์เดือนเกิดครับ)": "เกิดมิถุนายน",
-  "ท่านเป็นคนเชียงใหม่หรือไม่": "คนเชียงใหม่",
-  "ท่านเรียน CPE/ISNE หรือไม่": "CPE/ISNE",
-  "ท่านเล่นดนตรีหรือไม่": "เล่นดนตรี",
-  "ท่านใช้ Dark Mode ในแอปต่าง ๆ ใช่หรือไม่": "ใช้ Dark Mode",
-  "ท่านใช้ระบบปฏิบัติการ Linux เป็นหลักหรือไม่": "ใช้ Linux",
-  "ท่านใส่ต่างหูหรือไม่": "ใส่ต่างหู",
-  "ท่านใส่นาฬิกาหรือไม่": "ใส่นาฬิกา",
-  "ท่านใส่สร้อยคอหรือไม่": "ใส่สร้อย",
-  "ท่านไปลูบเกียร์มาเเล้วหรือยัง": "ลูบเกียร์แล้ว",
-  "ท่านง่วงมั้ย": "ง่วง",
-  "ท่านเชือกรองเท้าสีขาวหรือไม่": "เชือกรองเท้าสีขาว",
-  "ท่านชอบกินผักหรือไม่": "ชอบกินผัก"
+  "ท่านใส่เเว่นหรือไม่ / Do you wear glasses?": "ใส่แว่น",
+  "ท่านกินข้าวเช้าหรือยัง / Have you had breakfast yet?": "กินข้าวเช้า",
+  "ท่านชอบกินเผ็ดหรือไม่ / Do you like spicy food?": "กินเผ็ด",
+  "ท่านชอบสีเเดงหรือไม่ / Do you like the color red?": "ชอบสีแดง",
+  "ท่านชอบเล่นกีฬาหรือไม่ / Do you like playing sports?": "เล่นกีฬา",
+  "ท่านดัดฟันหรือไม่ / Do you have braces?": "ดัดฟัน",
+  "ท่านตาโตหรือไม่ / Do you have big eyes?": "ตาโต",
+  "ท่านถนัดซ้ายหรือไม่ / Are you left-handed?": "ถนัดซ้าย",
+  "ท่านถักเปียหรือไม่ / Do you braid your hair?": "ถักเปีย",
+  "ท่านทำเล็บมั้ย / Do you paint your nails?": "ทำเล็บ",
+  "ท่านชอบฟังเพลงสากลหรือไม่ / Do you like listening to international music?": "ฟังเพลงสากล",
+  "ท่านมีความสูงมากกว่า 160 เซนติเมตรขึ้นไปหรือไม่ / Are you taller than 160 cm?": "สูงเกิน 160",
+  "ท่านสามารถห่อลิ้นได้หรือไม่ / Can you roll your tongue?": "ห่อลิ้นได้",
+  "ท่านเจาะหูข้างเดียวป่าว / Do you have only one ear pierced?": "เจาะหูข้างเดียว",
+  "ท่านเกิดวันอังคารหรือไม่ / Were you born on a Tuesday?": "เกิดวันอังคาร",
+  "ท่านเกิดเดือนมิถุนายนหรือไม่ (ถ้าใช่ สุขสันต์เดือนเกิดครับ) / Were you born in June? (If yes, happy birthday month!)": "เกิดมิถุนายน",
+  "ท่านเป็นคนเชียงใหม่หรือไม่ / Are you from Chiang Mai?": "คนเชียงใหม่",
+  "ท่านเรียน CPE/ISNE หรือไม่ / Are you studying CPE/ISNE?": "CPE/ISNE",
+  "ท่านเล่นดนตรีหรือไม่ / Do you play a musical instrument?": "เล่นดนตรี",
+  "ท่านใช้ Dark Mode ในแอปต่าง ๆ ใช่หรือไม่ / Do you use Dark Mode in your apps?": "ใช้ Dark Mode",
+  "ท่านใช้ระบบปฏิบัติการ Linux เป็นหลักหรือไม่ / Do you primarily use Linux OS?": "ใช้ Linux",
+  "ท่านใส่ต่างหูหรือไม่ / Do you wear earrings?": "ใส่ต่างหู",
+  "ท่านใส่นาฬิกาหรือไม่ / Do you wear a watch?": "ใส่นาฬิกา",
+  "ท่านใส่สร้อยคอหรือไม่ / Do you wear a necklace?": "ใส่สร้อย",
+  "ท่านไปลูบเกียร์มาเเล้วหรือยัง / Have you touched the Entaneer gear yet?": "ลูบเกียร์แล้ว",
+  "ท่านง่วงมั้ย / Are you sleepy?": "ง่วง",
+  "ท่านเชือกรองเท้าสีขาวหรือไม่ / Do you have white shoelaces?": "เชือกรองเท้าสีขาว",
+  "ท่านชอบกินผักหรือไม่ / Do you like to eat vegetables?": "ชอบกินผัก"
 };
 
 type WinType =
@@ -164,7 +166,7 @@ export const transformData = (data: any[]) => {
       .map(([, value]) => value) || [];
     return {
       username: row["จงกรอก ชื่อเล่นของท่าน ตามด้วย รหัสนศ. 3 ตัวท้าย / Please enter your nickname followed by the last 3 digits of your student ID"],
-      ig: row["กรอก ig หน่อยยย (ไม่เล่น ig ให้ใส่ - นะ) / Please fill in your Instagram account. (If you don't use Instagram, please put a hyphen \"-\")"] || '-',
+      ig: row["กรอก ig หน่อยยย (ไม่เล่น ig ให้ใส่ - นะ)"] || '-',
       properties: props.join(",").trim(),
       isFinished: false
     }
@@ -227,8 +229,9 @@ export const translateDic: Record<string, string> = {
   "ใส่สร้อย": "Necklace",
   "ลูบเกียร์แล้ว": "Touch Gear",
   "ง่วง": "Sleepy",
-  "ใส่เเว่น": "Wears glasses",
+  "ใส่แว่น": "Wears glasses",
   "เชือกรองเท้าสีขาว": "White shoelaces",
+  "ชอบกินผัก": "Likes Veg",
 
   "คุณชนะแล้ว 🎉": "You won! 🎉",
   'เกิดข้อผิดพลาดในการโหลดข้อมูล': 'An error occurred while loading data',
@@ -252,5 +255,6 @@ export const translateDic: Record<string, string> = {
   "กรอกชื่อเล่น+รหัสนักศึกษา 3 ตัวสุดท้าย ตามที่ได้กรอกไว้ในฟอร์มเลยครับ": "Enter your nickname + last 3 digits of your student ID, exactly as filled in the form",
   "ส่งชื่อไป": "Submit",
   // "กรอกชื่อกับรหัสนศ.เพื่อเล่นเลยย": "Ex: chen657"
-  "เช่น เชน657": "Ex: chen657"
+  "เช่น เชน657": "Ex: chen657",
+  "โปรดเลือกภาษา": "Choose your language"
 }

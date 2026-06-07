@@ -49,7 +49,7 @@ function BingoBtn({
             {isCorrect && stamp}
             <span
                 className={`relative z-10 leading-tight text-center w-full px-0.5
-                text-[clamp(10px,3vw,14px)]
+                ${title === "Wears watch" || title === "White shoelaces" || title === "Wears glasses" ? "text-[11.5px]" : "text-[clamp(10px,3vw,14px)]"}
     line-clamp-4 wrap-break-word hyphens-auto
                 ${isCorrect ? "text-amber-900" : "text-[#7B2D8B]"}`}
             >

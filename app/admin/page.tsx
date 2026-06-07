@@ -42,7 +42,7 @@ export default function AdminPage() {
     const [isDataLoading, setIsDataLoading] = useState<boolean>(false);
 
     const PAGE_SIZE = 25;
-    const passwordKey = process.env.ADMIN_PASSKEY || "cpe69yumyum";
+    const passwordKey = process.env.NEXT_PUBLIC_ADMIN_PASSKEY || "cpe69";
 
 
     loadingAlert(isDataLoading);
@@ -272,7 +272,16 @@ export default function AdminPage() {
 
             console.log(res.data);
 
+            
+            const resGet = await axios.get('/api/user');
+            
+            if (!resGet) return Swal.fire({
+                        title: 'เกิดข้อผิดพลาดในการโหลดข้อมูล',
+                        icon: 'error'
+                    })
+            
             setTimeout(() => setCsvSuccess(false), 3000);
+            setUsers(prev => ([...prev, ...(resGet.data.data)]));
         } catch (error) {
             console.error(error);
         }
