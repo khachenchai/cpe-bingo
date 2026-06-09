@@ -353,10 +353,14 @@ export default function Home() {
               <hr className="my-3" />
 
               <div className="mt-2">
-                <div className="px-2 py-2 bg-yellow-200 rounded-lg border-2 border-dashed my-2">{lang === 'en' ? 'Hello,' : 'สวัสดีคุณ'} {myName?.username}</div>
-                <h1 className={`font-bold mt-3 ${lang === "en" ? 'text-lg' : 'text-xl'}`}>{translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}</h1>
+                <div className="px-2 py-2 bg-yellow-200 text-yellow-900 rounded-lg border-2 border-dashed my-2">
+                  {lang === 'en' ? 'Hello,' : 'สวัสดีคุณ'} {myName?.username}
+                </div>
+                <h1 className={`font-bold mt-3 text-[#3B0764] ${lang === "en" ? 'text-lg' : 'text-xl'}`}>
+                  {translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}
+                </h1>
                 {alreadyName.map((n, idx) => (
-                  <p key={idx}>{n.username} (ig : {n.ig})</p>
+                  <p key={idx} className="text-[#7B2D8B]">{n.username} (ig : {n.ig})</p>
                 ))}
               </div>
             </div>

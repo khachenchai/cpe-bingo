@@ -23,7 +23,7 @@ function StartPage({ onSubmit, translateFunc, lang, setLang }: { onSubmit: Funct
             <p className="mt-4 font-medium text-lg text-white">{translateFunc('หากน้องยังไม่ไปกรอกข้อมูลในแบบฟอร์มที่พี่ ๆ ให้ไป กรุณาไปกรอกด้วยนะครับ')}</p>
             <div className='mt-2 flex flex-col items-center gap-3'>
                 <p className='font-medium text-base text-white'>{translateFunc('กรอกชื่อเล่น+รหัสนักศึกษา 3 ตัวสุดท้าย ตามที่ได้กรอกไว้ในฟอร์มเลยครับ')}</p>
-                <input type="text" className='bg-white pl-3 py-1.5 rounded-lg border-3 w-full max-w-125 text-base focus:outline-none'
+                <input type="text" className='bg-white pl-3 py-1.5 rounded-lg border-3 w-full max-w-125 text-base focus:outline-none text-slate-800 placeholder-slate-400'
                     placeholder={translateFunc('เช่น เชน657')} value={name} onChange={(e) => setName(e.target.value)}
                 />
                 <hr />

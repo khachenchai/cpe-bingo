@@ -333,7 +333,7 @@ export default function AdminPage() {
             {!isAccessable && <div className="bg-violet-600 w-screen h-screen fixed z-20 flex flex-col justify-center items-center">
                 <form onSubmit={() => checkPassword(password)} className="flex flex-col justify-center items-center">
                     <h1 className="text-white text-3xl font-bold">กรอกรหัส Admin</h1>
-                    <input name="admin-password" value={password} onChange={(e) => setPassword(e.target.value)} type="text" className="mt-4 bg-white px-4 py-2 rounded-lg border-4 border-purple-900 w-125 focus:outline-none" placeholder="XXXXXXXXXXX" />
+                    <input name="admin-password" value={password} onChange={(e) => setPassword(e.target.value)} type="text" className="mt-4 bg-white px-4 py-2 rounded-lg border-4 border-purple-900 w-125 focus:outline-none text-slate-800 placeholder-slate-400" placeholder="XXXXX" />
                     <button onClick={() => checkPassword(password)} className="mt-4 text-white text-2xl font-bold bg-amber-600 hover:bg-amber-700 transition px-4 py-2 w-100 rounded-lg">ส่งไป</button></form>
             </div>}
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
