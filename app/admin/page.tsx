@@ -425,7 +425,7 @@ export default function AdminPage() {
                                                 </div>
                                             </td>
 
-                                            <td className="px-5 py-3.5 text-[#7B2D8B] font-bold">690610{u.username.slice(-3)}</td>
+                                            <td className="px-5 py-3.5 text-[#7B2D8B] font-bold">69061{u.username.slice(-4)}</td>
 
                                             <td className="px-5 py-3.5">
                                                 <Link target="_blank" href={`https://www.instagram.com/${u.ig}`} className="bg-[#F3E8FF] text-[#7B2D8B] text-xs font-bold px-2.5 py-0.5 rounded-full hover:underline">

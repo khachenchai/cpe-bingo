@@ -286,7 +286,7 @@ export default function Home() {
     <main className="">
       {isEnd && <div className="min-w-screen min-h-screen z-20 bg-fuchsia-900/80 fixed text-center flex flex-col justify-center items-center">
         <h1 className="font-bold text-4xl text-white">{translateFunc('คุณชนะแล้ว ยินดีด้วยย')}</h1>
-        <p className="mt-4 font-medium text-lg text-white">{translateFunc('เอามือถือหน้านี้ไปหาพี่ ๆ สตาฟเลยค้าบบ🎉🎉')}</p>
+        <p className="mt-4 font-medium text-lg text-white">{translateFunc('แคปหน้าจอ แล้วเอามือถือหน้านี้ไปหาพี่ ๆ สตาฟเลยค้าบบ🎉🎉')}</p>
         <div className="mt-4 text-white bg-purple-950/60 p-4 rounded-lg overflow-y-auto max-h-[60vh]">
           <h1 className="text-2xl font-bold mb-2">{translateFunc('รายชื่อเพื่อนที่คุณรู้จักแล้ว')}</h1>
           {alreadyName.map((n, idx) => (
@@ -295,7 +295,7 @@ export default function Home() {
         </div>
       </div>}
       {!isStart && <StartPage lang={lang} setLang={setLang} onSubmit={checkStdName} translateFunc={translateFunc} />}
-      {toggleNameForm.show && <NameForm onCloseBtnCLicked={() => setToggleNameForm(prev => ({ ...prev, show: false }))} onSubmitBtnClicked={checkStd} property={toggleNameForm.property} />}
+      {toggleNameForm.show && <NameForm translateFunc={translateFunc} onCloseBtnCLicked={() => setToggleNameForm(prev => ({ ...prev, show: false }))} onSubmitBtnClicked={checkStd} property={toggleNameForm.property} />}
       <div className="min-h-screen bg-linear-to-br p-2 from-[#FDF4FF] via-[#F3E8FF] to-[#FDE8EF] flex flex-col justify-center items-center">
 
         {/* Decorative blobs */}

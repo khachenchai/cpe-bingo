@@ -165,7 +165,7 @@ export const transformData = (data: any[]) => {
       .filter(([key]) => row[key])
       .map(([, value]) => value) || [];
     return {
-      username: row["จงกรอก ชื่อเล่นของท่าน ตามด้วย รหัสนศ. 3 ตัวท้าย / Please enter your nickname followed by the last 3 digits of your student ID"],
+      username: row["จงกรอก ชื่อเล่นของท่าน ตามด้วย รหัสนศ. 4 ตัวท้าย / Please enter your nickname followed by the last 4 digits of your student ID"],
       ig: row["กรอก ig หน่อยยย (ไม่เล่น ig ให้ใส่ - นะ)"] || '-',
       properties: props.join(",").trim(),
       isFinished: false
@@ -246,15 +246,18 @@ export const translateDic: Record<string, string> = {
   'ผู้เล่นนี้ชนะเกมไปแล้ว': 'This player has already won',
   'เก่งมากครับน้อง 👍🎉': 'Well done! 👍🎉',
   "คุณชนะแล้ว ยินดีด้วยย": "You won! Congratulations!",
-  "เอามือถือหน้านี้ไปหาพี่ ๆ สตาฟเลยค้าบบ🎉🎉": "Show this screen to the staff right away! 🎉🎉",
+  "แคปหน้าจอ แล้วเอามือถือหน้านี้ไปหาพี่ ๆ สตาฟเลยค้าบบ🎉🎉": "Take a screenshot and show this page to the staff! 🎉🎉",
   "รายชื่อเพื่อนที่คุณรู้จักแล้ว": "Friends you have already met",
   "สวัสดีคุณ ": "Hello, ",
 
   "ยินดีต้อนรับสู่ CPE BINGOOO": "Welcome to CPE BINGOOO",
   "หากน้องยังไม่ไปกรอกข้อมูลในแบบฟอร์มที่พี่ ๆ ให้ไป กรุณาไปกรอกด้วยนะครับ": "If you haven't filled out the form given by the staff yet, please do so first",
-  "กรอกชื่อเล่น+รหัสนักศึกษา 3 ตัวสุดท้าย ตามที่ได้กรอกไว้ในฟอร์มเลยครับ": "Enter your nickname + last 3 digits of your student ID, exactly as filled in the form",
+  "กรอกชื่อเล่น+รหัสนักศึกษา 4 ตัวสุดท้าย ตามที่ได้กรอกไว้ในฟอร์มเลยครับ": "Enter your nickname + last 4 digits of your student ID, exactly as filled in the form",
   "ส่งชื่อไป": "Submit",
   // "กรอกชื่อกับรหัสนศ.เพื่อเล่นเลยย": "Ex: chen657"
-  "เช่น เชน657": "Ex: chen657",
-  "โปรดเลือกภาษา": "Choose your language"
+  "เช่น เชน0657": "Ex: chen0657",
+  "โปรดเลือกภาษา": "Choose your language",
+  "กรอกชื่อเล่น+รหัสนักศึกษา 4 ตัวสุดท้ายของเพื่อน": "Enter your friend's nickname and the last 4 digits of their student ID",
+  "กรอกชื่อเล่น+รหัสนักศึกษา 4 ตัวสุดท้ายของเพื่อนที่": "Enter your friend who's",
+  "ส่งชื่อเพื่อนไป": "Send your friend's name"
 }
